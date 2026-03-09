@@ -95,8 +95,8 @@ CREATE TABLE IF NOT EXISTS `users_webauthn` (
   `attestation_object` BLOB,
   `sign_count` BIGINT NOT NULL,
   `user_agent` VARCHAR(512),
-  `created_at` DATETIME(3) DEFAULT CURRENT_TIMESTAMP,
-  `last_used_at` DATETIME(3) DEFAULT CURRENT_TIMESTAMP,
+  `created_at` DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+  `last_used_at` DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
   FOREIGN KEY (user_id) REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -138,8 +138,8 @@ CREATE TABLE IF NOT EXISTS `support_tickets` (
   `message` TEXT NOT NULL,
   `status` ENUM('Open', 'In Progress', 'Resolved', 'Closed') DEFAULT 'Open',
   `priority` ENUM('Low', 'Medium', 'High', 'Critical') DEFAULT 'Medium',
-  `date_created` datetime(3) DEFAULT CURRENT_TIMESTAMP,
-  `last_updated` datetime(3) DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `date_created` datetime(3) DEFAULT CURRENT_TIMESTAMP(3),
+  `last_updated` datetime(3) DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   FOREIGN KEY (user_id) REFERENCES users(id),
   FOREIGN KEY (category_id) REFERENCES ticket_categories(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -149,7 +149,7 @@ CREATE TABLE IF NOT EXISTS `ticket_responses` (
   `ticket_id` INT(11) UNSIGNED NOT NULL,
   `responder_id` INT(11) UNSIGNED NOT NULL,
   `response` TEXT NOT NULL,
-  `date_created` datetime(3) DEFAULT CURRENT_TIMESTAMP,
+  `date_created` datetime(3) DEFAULT CURRENT_TIMESTAMP(3),
   FOREIGN KEY (ticket_id) REFERENCES support_tickets(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
